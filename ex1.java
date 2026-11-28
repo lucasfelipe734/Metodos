@@ -1,120 +1,69 @@
-package metodos;
-
+import java.math.BigInteger;
 import java.util.Scanner;
+
 public class ex1 {
-	public static void main  (String [] args) {
-		int menu;
-		
-		Scanner ler = new Scanner(System.in);
-		
-		System.out.println("Digite 1 para Fatorial \nDigite 2 para Tabuada\nDigite 3 para Aposentadoria\nDigite 4 para Potencia\nDigite 5 para Sair");
-		
-		menu=ler.nextInt();
-		
-		if(menu == 1) {
-		Fatorial ();
-		}
-		else if (menu == 2){
-			Tabuada ();
-		}
-		else if (menu == 3){
-			Aposentadoria ();
-		}
-		else if (menu == 4){
-			int a, b;
-			System.out.println("Digite a base");
-			a=ler.nextInt();
-			System.out.println("Digite o expoente");
-			b=ler.nextInt();
-			Potencia (a,b);
-		}
-		else if (menu == 5){
-			Sair ();
-		}
-		
-		}
-	
-	
-	
-	
-public static void Fatorial () {
-	
-	 Scanner ler = new Scanner (System.in);
+    private static final Scanner INPUT = new Scanner(System.in);
 
-	int fat = 1;
-	int valor; 
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n1 - Fatorial\n2 - Tabuada\n3 - Aposentadoria (exemplo)\n4 - Potencia inteira\n5 - Sair");
+            System.out.print("Escolha uma opcao: ");
+            int choice = INPUT.nextInt();
+            switch (choice) {
+                case 1: factorial(); break;
+                case 2: multiplicationTable(); break;
+                case 3: retirementEstimate(); break;
+                case 4: power(); break;
+                case 5: return;
+                default: System.out.println("Opcao invalida.");
+            }
+        }
+    }
 
-	System.out.println("Insira o número pro fatorial" );
-	valor = ler.nextInt();
-	
-	for( int i = 2; i <= valor; i++ )
-	{
-	fat *= i;
-	}
+    private static void factorial() {
+        System.out.print("Digite um inteiro entre 0 e 10000: ");
+        int value = INPUT.nextInt();
+        if (value < 0 || value > 10000) {
+            System.out.println("O fatorial exige um inteiro entre 0 e 10000.");
+            return;
+        }
+        BigInteger result = BigInteger.ONE;
+        for (int i = 2; i <= value; i++) result = result.multiply(BigInteger.valueOf(i));
+        System.out.println(value + "! = " + result);
+    }
 
-	System.out.println( "O fatorial de " + valor + " é igual a " + fat );
-	}
-	
+    private static void multiplicationTable() {
+        System.out.print("Digite um inteiro: ");
+        int value = INPUT.nextInt();
+        for (int i = 0; i <= 10; i++) System.out.printf("%d x %d = %d%n", value, i, value * i);
+    }
 
+    private static void retirementEstimate() {
+        System.out.print("Idade atual: ");
+        int age = INPUT.nextInt();
+        if (age < 0 || age > 120) {
+            System.out.println("Idade invalida.");
+            return;
+        }
+        System.out.print("Idade de referencia para este exemplo (60 ou 65): ");
+        int retirementAge = INPUT.nextInt();
+        if (retirementAge != 60 && retirementAge != 65) {
+            System.out.println("Escolha 60 ou 65 para o exemplo.");
+            return;
+        }
+        System.out.printf("Faltam %d anos pela referencia escolhida.%n", Math.max(0, retirementAge - age));
+        System.out.println("Este calculo e apenas um exercicio; regras reais dependem do caso e da legislacao vigente.");
+    }
 
-
-public static void Tabuada () {
-	 Scanner ler = new Scanner (System.in);
-		
-	 System.out.println("Digite um número da tabuada");
-	 int n = ler.nextInt();
-
-	 for(int y = 0; y <= 10; y++) {
-		 System.out.println( +n+ " X " +y+ " = " +n*y );
-	  }
-}                        
-
-
-
-public static void Aposentadoria () {
-	 Scanner ler = new Scanner (System.in);
-		int sex;
-		int age;
-		int apos;
-	 
-	 System.out.println("Digite 1 para Masculino\n2 para Feminino");
-	 sex = ler.nextInt();
-	 
-	 System.out.println("Digite sua idade");
-	 age = ler.nextInt();
-	 
-	 
-	 
-	 if(sex == 1 && sex > 0 & sex < 3){
-		apos = 65 - age;
-		 System.out.println("Você demorará " +apos+ " anos para se aposentar");
-	 }
-	 
-	 else if(sex == 2 && sex > 0 && sex < 3){
-		 apos = 60 - age;
-		 System.out.println("Você demorará " +apos+ " anos para se aposentar");
-	 }
-	 
-	 else {
-		 
-		 System.out.println("Seu acéfalo, escreva 1 ou 2!!!!!");
-		 
-	 }
-}
-
-
-
-public static void Potencia (int b, int e) {
-	int i,b2 = 1;
-	for (i = 0;i<e;i++) {
-		b2 = b2 * b;
-	}
-	System.out.println("A potencia fica: " +b2);
-}
-
-
-
-public static void Sair () {
-	System.exit(0);
-}
+    private static void power() {
+        System.out.print("Base inteira: ");
+        int base = INPUT.nextInt();
+        System.out.print("Expoente inteiro nao negativo: ");
+        int exponent = INPUT.nextInt();
+        if (exponent < 0 || exponent > 1000) {
+            System.out.println("Use um expoente entre 0 e 1000.");
+            return;
+        }
+        System.out.println("Resultado: " + BigInteger.valueOf(base).pow(exponent));
+    }
 }
